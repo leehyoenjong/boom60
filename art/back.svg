@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 166">
+<defs>
+ <linearGradient id="bg" x2=".55" y2="1"><stop stop-color="#557bff"/><stop offset=".64" stop-color="#3545bd"/><stop offset="1" stop-color="#252a86"/></linearGradient>
+ <pattern id="checks" width="28" height="28" patternUnits="userSpaceOnUse"><path d="m14 0 14 14-14 14L0 14Z" fill="#111959" opacity=".19"/><circle cx="14" cy="14" r="1.6" fill="#98ceff" opacity=".33"/></pattern>
+ <path id="star" d="M0-10 3-3 9 0 3 3 0 10-3 3-9 0-3-3Z"/>
+</defs>
+<rect x="2" y="2" width="116" height="162" rx="12" fill="#c3dbff" stroke="#0a132c" stroke-width="4"/>
+<rect x="7" y="7" width="106" height="152" rx="8" fill="url(#bg)" stroke="#1a246d" stroke-width="2"/>
+<rect x="9" y="9" width="102" height="148" rx="7" fill="url(#checks)" stroke="#91a3ff" stroke-width="1.7"/>
+<path d="M16 39V24L24 16H40M80 16H96L104 24V39M104 127V142L96 150H80M40 150H24L16 142V127" fill="none" stroke="#92b5ff" stroke-width="2"/>
+<g fill="#bcd7ff">
+<use href="#star" x="27" y="28"/><use href="#star" x="93" y="138"/>
+<use href="#star" x="27" y="138"/><use href="#star" x="93" y="28"/>
+</g>
+<path d="M60 31 102 83 60 135 18 83Z" fill="#1c286a" stroke="#8195ff" stroke-width="2.5"/>
+<path d="M60 38 96 83 60 128 24 83Z" fill="#3043b3" stroke="#5870ef" stroke-width="2"/>
+<g transform="translate(60 83) rotate(9)">
+<path d="M-10-16v-8h15v8m-6-8C-1-40 11-26 13-34" stroke="#cfecff" stroke-width="4.5" stroke-linecap="round" fill="#add3ff"/>
+<circle cy="5" r="23" fill="#cfeaff"/>
+<path d="M0-10-11 7H-2L-4 19 11 1H2L6-10" fill="#354bbd"/>
+<use href="#star" x="14" y="-34" fill="#ffdc52"/>
+</g></svg>

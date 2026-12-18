@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#62f1d3"/><stop offset=".29" stop-color="#129eb7"/><stop offset=".64" stop-color="#10559a"/><stop offset="1" stop-color="#132658"/></linearGradient>
+ <linearGradient id="rays" x2="0" y2="1"><stop stop-color="#fffbe8" stop-opacity=".45"/><stop offset="1" stop-color="#c8ffff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="reef" x2="0" y2="1"><stop stop-color="#ffb776"/><stop offset="1" stop-color="#f04473"/></linearGradient>
+ <g id="bubble" stroke="#d9fff9" fill="#c5ffff"><circle r="12" fill-opacity=".16" stroke-width="1.6"/><path d="M-7 0q0-6 6-7" stroke-width="3.5" stroke-linecap="round" fill="none"/></g>
+ <pattern id="sea" width="226" height="251" patternUnits="userSpaceOnUse"><use href="#bubble" x="45" y="150"/><use href="#bubble" transform="translate(66 119) scale(.55)"/><use href="#bubble" transform="translate(137 32) scale(.35)"/><use href="#bubble" transform="translate(196 211) scale(.6)"/><path d="M81 21h2m105 74h2m-86 123h2m14-76h2m-23 10h2" stroke="#eff" stroke-width="2"/></pattern>
+ <g id="fish"><path d="M-36-9Q-54-21-75-26q5 27 17 30l-15 21 40-14Q10 49 64 0 8-47-36-9Z" fill="#ffad3c" stroke="#153665" stroke-width="4" stroke-linejoin="round"/><path d="M-18-17Q-9 3-19 18M22-19Q35 0 22 20" fill="none" stroke="#fff5c2" stroke-width="13"/><circle cx="44" cy="-4" r="4" fill="#153665"/></g>
+ <g id="weed"><path fill="#077386" d="M61 302Q-6 214 7 122Q63 144 72 263Q105 177 155 164Q135 261 61 302Z"/><path fill="#0eaf9c" d="M65 297Q40 143 104 77Q113 179 65 297"/><path fill="#45dec3" d="M76 254Q73 170 100 96Q68 124 76 254"/></g>
+ <path id="branch" d="M95 260q-45-60-16-120T70 35m-3 161q-72-14-55-102m70 27q47 3 49-55m-51 166q64-9 74-66M81 72q-49-6-51-41m112 158q-17-7-17-34" stroke-width="18" stroke-linecap="round" fill="none"/>
+</defs>
+<rect width="100%" height="100%" fill="url(#sky)"/>
+<svg width="100%" height="100%" viewBox="0 0 1200 760" preserveAspectRatio="none">
+ <path d="M112 0h130L0 530V250ZM299 0h36L32 570Zm268 0h249L382 645ZM986 0h42L713 530Zm106 0h106L1010 590Z" fill="url(#rays)"/>
+ <path d="M0 0h1200v36q-110-29-235 2T719 36 489 41 208 44 0 41Z" fill="#bbfff4" opacity=".5"/>
+ <path d="M0 14q96 66 208 28t250 6 244-5 259-1 240-18" stroke="#fff" stroke-width="7" fill="none" opacity=".44"/>
+ <path d="M0 372Q95 385 159 533T397 685Q633 733 943 562T1200 382V760H0Z" fill="#092960" opacity=".34"/>
+ <path d="M0 498Q93 456 193 626T460 737 940 661 1200 529V760H0Z" fill="#0b2752"/>
+</svg>
+<rect width="100%" height="100%" fill="url(#sea)" opacity=".55"/>
+<svg width="36%" height="40%" x="2%" y="4%" viewBox="0 0 430 320">
+ <g transform="translate(60 43) rotate(13)" opacity=".6"><path d="M20 0q17 31 52 21L50 53Q20 43 20 0M62 81q38-1 59 22-42 15-59-22m70-45q34 28 72 9-21 32-72-9" fill="#135c8d"/></g>
+ <use href="#fish" transform="translate(134 159) rotate(-14) scale(1.28)"/><use href="#fish" transform="translate(235 245) rotate(-8) scale(.76)"/>
+ <use href="#bubble" x="265" y="109"/><use href="#bubble" transform="translate(293 61) scale(.68)"/>
+</svg>
+<svg width="31%" height="38%" x="67%" y="7%" viewBox="0 0 360 300">
+ <g transform="translate(170 172) rotate(9)" stroke="#153274" stroke-width="6" stroke-linejoin="round">
+ <path d="M97-8Q75-45 100-79q20 9 25 33 14-19 42-14-2 37-46 53Q113 91-7 88T-134-6Q-137-93-50-93q65 0 94 69T97-8Z" fill="#589af3"/>
+ <path d="M-132 5Q-95 35-25 31T116 9Q87 93-34 86-112 82-132 5Z" fill="#fff6d9"/>
+ <path d="M-28 25q52 59 64-1" fill="#5290f6"/>
+ <circle cx="-82" cy="-14" r="10" fill="#152960"/><circle cx="-84" cy="-18" r="4" fill="#fff" stroke="none"/><path d="M-59 2h14" stroke="#ffa9bb" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-105-43q19-23 43-24" stroke="#cdf" stroke-width="10" fill="none" stroke-linecap="round"/>
+ </g>
+ <use href="#bubble" transform="translate(33 97) scale(1.6)"/><use href="#bubble" x="70" y="58"/>
+</svg>
+<svg width="38%" height="53%" x="-5%" y="47%" viewBox="0 0 400 365" preserveAspectRatio="xMinYMax meet">
+ <use href="#weed" transform="translate(32 -52) scale(1.4)"/><use href="#branch" transform="translate(45 83)" stroke="url(#reef)"/>
+ <use href="#weed" transform="translate(137 120) scale(.9)"/><use href="#branch" transform="translate(235 196) scale(.68)" stroke="#fa9367"/>
+ <path d="M0 285q95-53 174 8t100 28q65-17 126 50H0" fill="#0c456a"/>
+ <use href="#bubble" x="255" y="138"/>
+</svg>
+<svg width="36%" height="48%" x="68%" y="52%" viewBox="0 0 380 340" preserveAspectRatio="xMaxYMax meet">
+ <use href="#weed" transform="translate(212 -68) scale(1.4)"/><use href="#branch" transform="translate(330 48) scale(-1.1 1.1)" stroke="url(#reef)"/>
+ <use href="#weed" transform="translate(95 94) scale(.9)"/>
+ <path d="M0 360q80-76 133-55t69-15q88-51 194-8v78Z" fill="#113e69"/>
+ <use href="#fish" transform="translate(97 163) scale(-.81 .81)"/>
+</svg></svg>

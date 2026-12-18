@@ -1,0 +1,21 @@
+{
+  "name":"BOOM 60!",
+  "short_name":"BOOM 60!",
+  "description":"금지 합계와 60을 피해 두 상대보다 오래 살아남는 숫자 카드 게임",
+  "lang":"ko-KR",
+  "dir":"ltr",
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "orientation":"any",
+  "background_color":"#07313b",
+  "theme_color":"#101c34",
+  "categories":["games","entertainment"],
+  "icons":[
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/maskable-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"},
+    {"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

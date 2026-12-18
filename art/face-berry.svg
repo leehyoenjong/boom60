@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="none">
+<defs><pattern id="gingham" width="18" height="18" patternUnits="userSpaceOnUse"><path fill="#fff" opacity=".22" d="M0 0h9v18H0zM0 0h18v9H0z"/></pattern><path id="cream" d="M-2-2h104v24q-8 14-15 1t-13 4q-8 17-15 3T42 25q-5 15-14 5t-15-2q-6 5-15-1Z"/></defs>
+<rect width="100" height="140" fill="url(#gingham)"/>
+<g fill="#fff7e9"><use href="#cream"/><use href="#cream" transform="rotate(180 50 70)"/></g>
+<path d="m77 10 6-2m-67 111 3 5m34-111 5 5m-19 99-6 1" stroke="#ff638c" stroke-width="4" stroke-linecap="round"/><path d="m34 15 4-6m27 119-6 2" stroke="#5ac7c4" stroke-width="4" stroke-linecap="round"/>
+</svg>

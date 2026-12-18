@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BOOM 60! · 폭탄 카드 게임</title>
+  <meta name="description" content="숫자를 더하며 폭탄을 넘기세요. AI 두 명을 상대로 1,000개 스테이지에 도전하세요.">
+  <meta name="theme-color" content="#101c34">
+  <link rel="icon" href="art/bomb.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="preload" href="./fonts/korean.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="in-lobby">
+<header>
+  <div class="top">
+    <img class="brand" src="art/brand.svg" alt="BOOM 60!">
+    <div class="controls">
+      <div class="stageHeader"><span>STAGE <b id="stageNo">1</b></span><em id="stageBadge" hidden></em></div>
+      <div id="stageRules"></div>
+    </div>
+    <nav aria-label="게임 메뉴">
+      <button class="icon" id="home" title="로비로" aria-label="로비로"><i data-icon="home"></i></button>
+      <button class="icon" id="sound" title="소리 끄기" aria-label="소리 끄기"><i data-icon="sound"></i></button>
+      <button class="icon" id="restart" title="새 게임" aria-label="새 게임"><i data-icon="reset"></i></button>
+      <button class="icon" id="help" title="게임 방법" aria-label="게임 방법"><i data-icon="help"></i></button>
+    </nav>
+  </div>
+</header>
+<main id="surface">
+  <div class="felt" aria-hidden="true"></div>
+  <div class="rail" aria-hidden="true"></div>
+  <section id="lobby" aria-label="게임 로비">
+    <button id="shopOpen" disabled aria-label="테마 상점"><img src="art/shop.svg" alt=""><span>테마 상점</span></button>
+    <div class="titleArt">
+      <div class="rays"></div>
+      <div class="burst" aria-hidden="true"></div>
+      <div class="titleCards" aria-hidden="true"></div>
+      <div class="titleBomb" aria-hidden="true">
+        <img class="shell" src="art/bomb.svg" alt="">
+        <svg class="eyes" viewBox="0 0 300 320" fill="#fff9dc" stroke="#0c142a" stroke-width="5" stroke-linejoin="round">
+          <path d="M85 148q2-5 9-1l42 22q3 36-23 32-25-4-28-53Z"/>
+          <path d="M216 148q-2-5-9-1l-42 22q-3 36 23 32 25-4 28-53Z"/>
+          <path d="M132 206q18 12 37-1-16 30-37 1Z" stroke-width="3"/>
+        </svg>
+        <div class="igniter"><img src="art/spark.svg" alt=""><s></s><s></s><s></s></div>
+      </div>
+      <div class="glints" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1><img alt="BOOM 60!" src="art/brand.svg"></h1>
+    </div>
+    <div class="campaign">
+      <div class="chapterHeading"><span id="chapter"></span></div>
+      <div class="stageHeading">STAGE <b id="lobbyStage">1</b> <small>/ 1,000</small><em id="lobbyBadge" hidden></em></div>
+      <div id="stageTrail" role="group"></div>
+      <p id="lobbyRule"></p>
+    </div>
+    <button class="gold" id="start" disabled><i data-icon="start"></i>게임시작</button>
+  </section>
+  <section class="table" aria-label="폭탄 카드 게임" hidden>
+    <div id="seat1" class="seat upper left"></div>
+    <div id="seat2" class="seat upper right"></div>
+    <div class="round">
+      <div class="flag">ROUND <b id="round">1</b></div>
+      <span id="direction"></span>
+    </div>
+    <div class="focus">
+      <div class="rays"></div>
+      <div class="orb" id="orb">
+        <img class="shell" alt="" src="art/bomb.svg">
+        <div class="igniter"><img alt="" src="art/spark.svg"><s></s><s></s><s></s></div>
+        <div class="counter" aria-label="현재 합계"><div id="sum">0</div></div>
+        <div class="charge" id="pairStatus" role="status" hidden></div>
+      </div>
+    </div>
+    <div class="pile draw">
+      <div class="stack">
+        <img alt="" src="art/back.svg"><img alt="" src="art/back.svg"><img alt="" src="art/back.svg"><img alt="" src="art/back.svg"><img alt="뽑을 카드" src="art/back.svg">
+      </div>
+    </div>
+    <div class="pile discard">
+      <div id="last"></div>
+      <span id="previous"></span>
+    </div>
+    <div class="small deckInfo" aria-label="남은 카드"><i data-icon="card"></i><span>남은 카드</span><b id="count"></b></div>
+    <button class="small" id="history"><i data-icon="history"></i>턴 기록</button>
+    <div class="hazards" id="hazards"></div>
+    <div class="turn" id="turn" role="status"></div>
+    <div id="seat0" class="seat mine"></div>
+    <div class="hand" id="hand" aria-label="내 손패"></div>
+    <div class="action">
+      <div id="prediction" aria-live="polite"></div>
+      <button id="submit" class="gold"><i data-icon="play"></i><span>카드 내기</span></button>
+    </div>
+  </section>
+  <div id="toast" role="status" hidden></div>
+  <div id="particles" aria-hidden="true"></div>
+</main>
+<dialog id="dialog" aria-labelledby="modalHeading"><div class="dialogBody"></div></dialog>
+<dialog id="themeStore" aria-label="테마 상점">
+  <div id="boutique">
+    <div class="shopHead">
+      <img src="art/shop.svg" alt=""><h2>테마 상점</h2><span id="ownCount"></span>
+      <button class="icon" id="shopClose" aria-label="상점 닫기"><i data-icon="close"></i></button>
+    </div>
+    <div class="storeTabs" role="group" aria-label="테마 종류">
+      <button data-category="pack"><i data-icon="packs"></i>카드팩</button>
+      <button data-category="scene"><i data-icon="scene"></i>배경</button>
+    </div>
+    <div class="stock">
+      <div class="heroArea">
+        <div id="heroArt" class="world" aria-hidden="true"></div>
+        <button id="tryIt"><i data-icon="zoom"></i>게임판 보기</button>
+        <div id="receipt" role="status" hidden></div>
+      </div>
+      <div id="shelf" role="group" aria-label="테마 목록"></div>
+      <div class="offer">
+        <div aria-live="polite"><h3 id="itemName"></h3><p id="whatChanges"></p></div>
+        <button id="storeAction" class="gold"></button>
+      </div>
+    </div>
+    <p id="noStorage" hidden>저장 공간을 사용할 수 없어 이 창에서만 유지됩니다.</p>
+  </div>
+  <div id="tryBar"><span><small>미리보기</small><b id="tryName"></b></span>
+    <button class="gold" id="toShop">상점으로 돌아가기</button>
+  </div>
+</dialog>
+<dialog id="checkout" aria-labelledby="buyTitle">
+  <div class="dialogBody">
+    <div id="checkoutArt" aria-hidden="true"></div>
+    <h2 id="buyTitle"><span id="checkoutName"></span>구매하시겠어요?</h2>
+    <p>지금은 무료로 받을 수 있어요.</p>
+    <div class="buyButtons">
+      <button id="abortPurchase" class="plain">취소</button>
+      <button id="claimPurchase" class="gold">무료로 받기</button>
+    </div>
+  </div>
+</dialog>
+<script src="app.mjs" type="module"></script>
+<script src="install.js" defer></script>
+</body>
+</html>

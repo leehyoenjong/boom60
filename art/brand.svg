@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 318 93">
+<defs>
+  <linearGradient id="w" x2="0" y2="1"><stop offset=".55" stop-color="#fffef6"/><stop offset="1" stop-color="#afdffa"/></linearGradient>
+  <linearGradient id="y" x2="0" y2="1"><stop stop-color="#fff588"/><stop offset=".5" stop-color="#ffd238"/><stop offset="1" stop-color="#ff8d17"/></linearGradient>
+  <g id="type" fill-rule="evenodd" stroke-linejoin="round" transform="translate(21 15) skewX(-11) rotate(-3 130 28)">
+    <path fill="url(#w)" d="M4 5H25C38 5 43 9 43 18Q43 27 35 30C47 31 48 53 29 55H4ZM19 15V25H23C30 25 30 15 24 15ZM19 35V44H25C32 44 32 35 25 35Z"/>
+    <path id="o" fill="url(#w)" d="M69 3C55 3 46 13 46 30S53 56 69 56S92 46 92 30S84 3 69 3ZM69 16C74 16 76 21 76 30S74 43 69 43S62 39 62 30S64 16 69 16Z"/>
+    <use href="#o" x="48"/>
+    <path fill="url(#w)" d="M143 55L145 5H163L171 29L180 5H197L199 55H184L183 28L175 49H166L158 28L157 55Z"/>
+    <path fill="url(#y)" d="M245 5L237 16C228 11 220 16 219 26C239 13 253 36 241 50C231 62 204 59 204 33C204 5 224 -7 245 5ZM220 35Q218 48 227 45C235 42 230 29 220 35Z"/>
+    <path fill="url(#y)" d="M269 0Q247 0 247 28Q247 57 269 57Q291 57 291 28Q291 0 269 0ZM269 14Q275 14 275 28Q275 43 269 43Q263 43 263 28Q263 14 269 14Z"/>
+  </g>
+</defs>
+<g fill="#ffb92d" stroke="#071226" stroke-width="4" stroke-linejoin="round">
+<path d="M32 31L1 13L12 33L-4 38L12 48L-2 73L35 56Z"/>
+<path d="M298 13l11-10-2 13-10 4zm1 13 12-2-14 10z"/>
+</g>
+<use href="#type" stroke="#040a18" stroke-width="11" y="6"/>
+<use href="#type" stroke="#040a18" stroke-width="10"/>
+<use href="#type" stroke-width="1.5" stroke="#fff" stroke-opacity=".36"/>
+<path d="M54 9l3-8 3 8 8 3-8 3-3 8-3-8-8-3z" fill="#ffe253"/>
+</svg>
